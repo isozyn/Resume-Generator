@@ -1,24 +1,21 @@
-import './style.css'
-import javascriptLogo from './javascript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.js'
+document.getElementById("resumeForm").addEventListener("submit", function(event) {
+    event.preventDefault();
 
-document.querySelector('#app').innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-      <img src="${javascriptLogo}" class="logo vanilla" alt="JavaScript logo" />
-    </a>
-    <h1>Hello Vite!</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite logo to learn more
-    </p>
-  </div>
-`
+    const resumeData = {
+        fullName: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        degree: document.getElementById("degree").value,
+        school: document.getElementById("school").value,
+        gradYear: document.getElementById("gradYear").value,
+        jobTitle: document.getElementById("jobTitle").value,
+        company: document.getElementById("company").value,
+        yearsWorked: document.getElementById("yearsWorked").value,
+        skills: document.getElementById("skills").value
+    };
 
-setupCounter(document.querySelector('#counter'))
+    console.log("Resume Data:", resumeData);
+
+    alert("Your resume details have been captured! Check the console for the data.");
+});
